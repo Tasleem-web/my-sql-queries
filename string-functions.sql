@@ -124,3 +124,22 @@ select
 	end as employee_salary_ranking
 from
 	employees;
+
+-- Q12. Categorize employees based on experience.
+
+-- 0-2 Years -> Junior
+-- 3-5 Years -> Mid Level
+-- More than 5 Years - Senior
+
+select * from employees;
+
+select
+	*,
+	case
+		when timestampdiff(year, hire_date, CURDATE()) <= 2 then 'Junior'
+		when timestampdiff(year, hire_date, CURDATE()) >= 3
+		and timestampdiff(year, hire_date, CURDATE()) <= 5 then 'Mid'
+		else 'Senior'
+	end as employee_experience
+from
+	employees;
